@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Krishi Officer Dashboard — your farm command centre."
+    />
+    <title>Dashboard — Krishi Officer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+    <!-- Animation System -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/animations.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/components-animations.css') }}"
+    />
+    <link
+      rel="shortcut icon"
+      href="{{ url_for('static', filename='assets/Logo.png') }}"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button
+            class="icon-btn"
+            id="sidebarToggle"
+            aria-label="Toggle sidebar"
+          >
+            ☰
+          </button>
+          <a href="/" class="logo-link">
+            <img src="/static/assets/Logo.png" alt="Krishi Officer" />
+            <span>Krishi Officer</span>
+          </a>
+        </div>
+        <div class="header-actions">
+          <select
+            class="lang-select"
+            id="languageSelect"
+            aria-label="Select Language"
+          >
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+          </select>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+            🌙
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <ul class="nav-links">
+        <li>
+          <a href="/dashboard" class="nav-item active">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text" data-i18n="nav_dashboard">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/pest-detection" class="nav-item">
+            <span class="nav-icon">🪲</span>
+            <span class="nav-text" data-i18n="nav_pest">Pest Detection</span>
+          </a>
+        </li>
+        <li>
+          <a href="/crop-advisory" class="nav-item">
+            <span class="nav-icon">🌾</span>
+            <span class="nav-text" data-i18n="nav_crop">Crop Advisory</span>
+          </a>
+        </li>
+        <li>
+          <a href="/weather" class="nav-item" id="nav-weather">
+            <span class="nav-icon">🌦️</span>
+            <span class="nav-text" data-i18n="nav_weather">Weather</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <img
+          src="https://ui-avatars.com/api/?name=Farmer&background=2d9e4f&color=fff&size=128"
+          alt="Avatar"
+          class="avatar sidebar-avatar"
+        />
+        <div class="user-info">
+          <p class="sidebar-user-name">Farmer</p>
+          <span class="sidebar-user-email">Krishi Farmer</span>
+        </div>
+      </div>
+      <button
+        class="nav-item logout-btn"
+        data-action="logout"
+        style="
+          margin-top: 6px;
+          width: 100%;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: var(--text-secondary);
+          gap: 10px;
+          display: flex;
+          align-items: center;
+          padding: 9px 10px;
+          border-radius: 9px;
+          font-size: 13.5px;
+          font-weight: 500;
+          transition: all var(--transition);
+        "
+        aria-label="Logout"
+      >
+        <span class="nav-icon">🚪</span>
+        <span class="nav-text">Logout</span>
+      </button>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main -->
+    <div class="main-wrapper">
+      <main class="main-content">
+        <!-- Page heading -->
+        <div class="page-header">
+          <div>
+            <h1 data-i18n="dash_welcome">Welcome back 👋</h1>
+            <p class="date" id="currentDate"></p>
+          </div>
+        </div>
+
+        <!-- Two-column layout for large screens -->
+        <div class="dashboard-grid">
+          <!-- Left column: primary content -->
+          <div class="col-primary">
+            <!-- Stat row -->
+            <div class="stat-row">
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label" data-i18n="dash_stat_pest"
+                    >Pest Scans</span
+                  >
+                  <span class="stat-icon-sm">🪲</span>
+                </div>
+                <div class="stat-value" id="statPest">—</div>
+                <div class="stat-sub">Total sessions</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span class="stat-label" data-i18n="dash_stat_crop"
+                    >Crop Queries</span
+                  >
+                  <span class="stat-icon-sm">🌾</span>
+                </div>
+                <div class="stat-value" id="statCrop">—</div>
+                <div class="stat-sub">Total sessions</div>
+              </div>
+              <div class="stat-card stat-card--highlight">
+                <div class="stat-top">
+                  <span class="stat-label" data-i18n="dash_stat_sessions"
+                    >Total Sessions</span
+                  >
+                  <span class="stat-icon-sm">💬</span>
+                </div>
+                <div class="stat-value" id="statSessions">—</div>
+                <div class="stat-sub">Stored in database</div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <p class="section-label">Start a new analysis</p>
+            <div class="actions-grid">
+              <a href="/pest-detection" class="action-card">
+                <div class="action-icon">🪲</div>
+                <div class="action-body">
+                  <h3 data-i18n="dash_action_pest">Pest Detection</h3>
+                  <p data-i18n="dash_action_pest_desc">
+                    Upload a crop photo — AI identifies pests and provides
+                    organic remedies instantly.
+                  </p>
+                </div>
+                <div class="action-meta">
+                  <span class="action-badge">Active</span>
+                  <span class="action-arrow">→</span>
+                </div>
+              </a>
+              <a href="/crop-advisory" class="action-card">
+                <div class="action-icon">🌾</div>
+                <div class="action-body">
+                  <h3 data-i18n="dash_action_crop">Crop Advisory</h3>
+                  <p data-i18n="dash_action_crop_desc">
+                    Ask about yellowing, wilting, or any issue you're seeing on
+                    your crops.
+                  </p>
+                </div>
+                <div class="action-meta">
+                  <span class="action-badge">Active</span>
+                  <span class="action-arrow">→</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right column: sessions sidebar -->
+          <div class="col-secondary">
+            <div class="sessions-panel">
+              <div class="sessions-panel-header">
+                <p
+                  class="section-label"
+                  style="margin-bottom: 0"
+                  data-i18n="session_history"
+                >
+                  Recent Sessions
+                </p>
+                <span class="session-count" id="sessionCount">—</span>
+              </div>
+              <div class="sessions-list" id="sessionsList">
+                <div class="empty-state">
+                  <span>⏳</span>
+                  <span data-i18n="session_loading">Loading…</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth-guard.js') }}"></script>
+    <script>
+      initAuthGuard({ protected: true });
+    </script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <!-- Animation System -->
+    <script src="{{ url_for('static', filename='js/scroll-animations.js') }}"></script>
+  </body>
+</html>

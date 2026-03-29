@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Krishi Officer — AI Pest & Disease Detection."
+    />
+    <title>Pest Detection — Krishi Officer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/chat.css') }}"
+    />
+    <!-- Animation System -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/animations.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/components-animations.css') }}"
+    />
+    <link
+      rel="shortcut icon"
+      href="{{ url_for('static', filename='assets/Logo.png') }}"
+      type="image/x-icon"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="header-left">
+          <button
+            class="icon-btn"
+            id="sidebarToggle"
+            aria-label="Toggle sidebar"
+          >
+            ☰
+          </button>
+          <a href="/" class="logo-link">
+            <img src="/static/assets/Logo.png" alt="Krishi Officer" />
+            <span>Krishi Officer</span>
+          </a>
+        </div>
+        <div class="header-actions">
+          <select
+            class="lang-select"
+            id="languageSelect"
+            aria-label="Select Language"
+          >
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+            <option value="ta">தமிழ்</option>
+            <option value="te">తెలుగు</option>
+          </select>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+            🌙
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <ul class="nav-links">
+        <li>
+          <a href="/dashboard" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span class="nav-text" data-i18n="nav_dashboard">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="/pest-detection" class="nav-item active">
+            <span class="nav-icon">🪲</span>
+            <span class="nav-text" data-i18n="nav_pest">Pest Detection</span>
+          </a>
+        </li>
+        <li>
+          <a href="/crop-advisory" class="nav-item">
+            <span class="nav-icon">🌾</span>
+            <span class="nav-text" data-i18n="nav_crop">Crop Advisory</span>
+          </a>
+        </li>
+        <li>
+          <a href="/weather" class="nav-item" id="nav-weather">
+            <span class="nav-icon">🌦️</span>
+            <span class="nav-text" data-i18n="nav_weather">Weather</span>
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <img
+          src="https://ui-avatars.com/api/?name=Farmer&background=2d9e4f&color=fff&size=128"
+          alt="Avatar"
+          class="avatar sidebar-avatar"
+        />
+        <div class="user-info">
+          <p class="sidebar-user-name">Farmer</p>
+          <span class="sidebar-user-email">Krishi Farmer</span>
+        </div>
+      </div>
+      <button
+        class="nav-item logout-btn"
+        data-action="logout"
+        style="
+          margin-top: 6px;
+          width: 100%;
+          background: none;
+          border: none;
+          cursor: pointer;
+          color: var(--text-secondary);
+          gap: 10px;
+          display: flex;
+          align-items: center;
+          padding: 9px 10px;
+          border-radius: 9px;
+          font-size: 13.5px;
+          font-weight: 500;
+          transition: all var(--transition);
+        "
+        aria-label="Logout"
+      >
+        <span class="nav-icon">🚪</span>
+        <span class="nav-text">Logout</span>
+      </button>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <main class="main-content">
+        <div class="chat-layout">
+          <!-- Left: Chat -->
+          <div class="chat-col">
+            <div class="page-header">
+              <h1>
+                <span>🪲</span>
+                <span data-i18n="pest_title">Pest Detection</span>
+              </h1>
+              <p data-i18n="pest_desc">
+                Upload a photo and describe the symptoms — AI will identify the
+                pest and suggest remedies.
+              </p>
+            </div>
+
+            <div class="results-panel" id="resultsPanel">
+              <div class="results-placeholder" id="resultsPlaceholder">
+                <div class="placeholder-icon">🌱</div>
+                <p>
+                  Your AI diagnosis will appear here. Upload a crop photo and
+                  describe what you see.
+                </p>
+              </div>
+              <div
+                class="results-content"
+                id="resultsContent"
+                style="display: none"
+              ></div>
+            </div>
+
+            <div class="input-area">
+              <div class="image-preview-bubble" id="imagePreview">
+                <img id="previewImg" src="" alt="Preview" />
+                <button class="remove-btn" id="removeImage">✕</button>
+              </div>
+              <div class="input-bar">
+                <input type="file" id="imageInput" accept="image/*" hidden />
+                <button class="attach-btn" id="plusBtn" title="Attach photo">
+                  📎
+                </button>
+                <textarea
+                  id="textInput"
+                  class="chat-textarea"
+                  rows="1"
+                  placeholder="Describe the symptoms (e.g., yellow spots on leaves)…"
+                  data-i18n="pest_placeholder"
+                ></textarea>
+                <button class="send-btn" id="diagnoseBtn" aria-label="Analyze">
+                  ➤
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Session history -->
+          <div class="history-col">
+            <div class="history-panel">
+              <div class="history-panel-header">
+                <p class="section-label" data-i18n="session_history">
+                  Session History
+                </p>
+                <span class="session-count" id="sessionCount">—</span>
+              </div>
+              <div class="history-list" id="historyList">
+                <div class="empty-state"><span>⏳</span>Loading…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth-guard.js') }}"></script>
+    <script>
+      initAuthGuard({ protected: true });
+    </script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/pest_detection.js') }}"></script>
+    <!-- Animation System -->
+    <script src="{{ url_for('static', filename='js/scroll-animations.js') }}"></script>
+  </body>
+</html>
